@@ -1,0 +1,39 @@
+spring:
+  application:
+    name: pharmacy
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/pharmacy}
+    username: ${DB_USERNAME:pharmacy}
+    password: ${DB_PASSWORD:pharmacy}
+    hikari:
+      # Tell the patient quickly when the database is down, instead of after 30 seconds.
+      connection-timeout: 3000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    username: ${RABBITMQ_USERNAME:pharmacy}
+    password: ${RABBITMQ_PASSWORD:pharmacy}
+    # OutboxService deletes a message only when RabbitMQ confirms it reached a queue.
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    template:
+      mandatory: true
+    listener:
+      simple:
+        # Three attempts, then the message goes to the dead-letter queue.
+        default-requeue-rejected: false
+        retry:
+          enabled: true
+          max-retries: 2
+          initial-interval: 1s
+          multiplier: 2
+server:
+  # Open patient pages would otherwise hold up a graceful shutdown. They reconnect by themselves.
+  shutdown: immediate
+management:
+  endpoint:
+    health:
+      show-components: always

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pharmacy</title>
+  <link rel="stylesheet" href="patient.css">
+</head>
+<body>
+<main>
+  <form id="submit-form" hidden>
+    <h1>Hand in your prescription</h1>
+    <p>You get a number, and this page shows when your medicine is ready.</p>
+
+    <label for="patient-name">Your name</label>
+    <input id="patient-name" autocomplete="name" maxlength="100" required>
+
+    <label for="prescribed-by">Doctor on the prescription</label>
+    <input id="prescribed-by" maxlength="100" required>
+
+    <fieldset>
+      <legend>Medicines on the prescription</legend>
+      <div id="medications"></div>
+    </fieldset>
+
+    <p id="form-error" class="error" role="alert"></p>
+    <button id="submit-button">Get my number</button>
+  </form>
+
+  <section id="tracking" hidden>
+    <p id="connection" role="status" hidden>Connection lost. Reconnecting…</p>
+    <p class="ticket-label">Your number</p>
+    <p id="ticket"></p>
+    <div aria-live="polite">
+      <h1 id="headline"></h1>
+      <p id="message"></p>
+    </div>
+    <ol id="steps">
+      <li>Received</li>
+      <li>Pharmacist check</li>
+      <li>Packaging</li>
+      <li>Ready</li>
+    </ol>
+    <h2>Your medicines</h2>
+    <ul id="items"></ul>
+    <button id="new-prescription" hidden>Hand in another prescription</button>
+  </section>
+</main>
+<script src="patient.js"></script>
+</body>
+</html>

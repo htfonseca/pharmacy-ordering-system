@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Pharmacist</title>
+  <link rel="stylesheet" href="staff.css">
+</head>
+<body>
+<h1>Pharmacist</h1>
+<p id="error" role="alert"></p>
+<h2>Needs attention</h2>
+<p>The system could not process these. Retry them once the cause is fixed.</p>
+<table data-attention data-actions="retry"></table>
+<h2>To approve</h2>
+<table data-status="AWAITING_APPROVAL" data-actions="approve reject"></table>
+<h2>To call</h2>
+<table data-status="AT_COUNTER" data-actions="call"></table>
+<h2>Called, waiting for the patient</h2>
+<table data-status="CALLED" data-actions="collect"></table>
+<h2>Moving between stages</h2>
+<p>These should only stay here for a few seconds. If they do not move, RabbitMQ may be down.</p>
+<table data-status="RECEIVED STOCK_RESERVED APPROVED PACKED"></table>
+<script src="staff.js"></script>
+</body>
+</html>
